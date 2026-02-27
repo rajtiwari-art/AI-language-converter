@@ -1,0 +1,23 @@
+{
+  "name": "ai-language-converter",
+  "version": "1.0.0",
+  "description": "AI Agent app to convert text into Hindi, English, or Hinglish using the Perplexity API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "perplexity",
+    "translation",
+    "ai-agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

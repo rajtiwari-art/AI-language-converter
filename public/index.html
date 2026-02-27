@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Language Converter</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>AI Language Converter</h1>
+      <p class="subtitle">Convert text to Hindi, English, or Hinglish using Perplexity AI.</p>
+
+      <form id="convertForm" class="card">
+        <label for="inputText">Enter text</label>
+        <textarea id="inputText" name="text" rows="6" placeholder="Type your text here..." required></textarea>
+
+        <label for="language">Choose target language</label>
+        <select id="language" name="language" required>
+          <option value="Hindi">Hindi</option>
+          <option value="English">English</option>
+          <option value="Hinglish">Hinglish</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Convert</button>
+      </form>
+
+      <section class="card">
+        <h2>Converted Output</h2>
+        <pre id="result">Your converted text will appear here.</pre>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById('convertForm');
+      const result = document.getElementById('result');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const text = document.getElementById('inputText').value.trim();
+        const language = document.getElementById('language').value;
+
+        if (!text) {
+          result.textContent = 'Please enter text before submitting.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Converting...';
+        result.textContent = 'Processing request...';
+
+        try {
+          const response = await fetch('/convert', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ text, language })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.error || 'Conversion failed.');
+          }
+
+          result.textContent = data.convertedText;
+        } catch (error) {
+          result.textContent = `Error: ${error.message}`;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Convert';
+        }
+      });
+    </script>
+  </body>
+</html>
